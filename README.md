@@ -21,7 +21,7 @@ An online shop with [AutoTalk](https://autotalk.io)'s chat inside it. Each custo
 
 You need Node.js 22.9 or later and an AutoTalk account.
 
-1. Get the code:
+1. Get the code, or download it from [the guide](https://docs.autotalk.io/channels/embed-chat-in-your-app#user-tokens):
 
    ```bash
    git clone https://github.com/AutoTalk/embedded-chat-example.git
