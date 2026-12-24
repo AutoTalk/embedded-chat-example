@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>My shop</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="style.css">
+	<script type="module" src="page.js"></script>
+</head>
+<body>
+	<header>
+		<strong data-text="shop"></strong>
+		<span id="who" hidden><i id="initial"></i><b id="name"></b><button id="sign-out" class="plain" data-text="signOut"></button></span>
+	</header>
+
+	<main>
+		<section id="sign-in" hidden>
+			<h1 data-text="signIn"></h1>
+			<p data-text="demoLogin"></p>
+			<div id="customers"></div>
+		</section>
+		<section id="account" hidden>
+			<h1 data-text="yourOrders"></h1>
+			<ul id="orders"></ul>
+		</section>
+	</main>
+
+	<button id="open" hidden data-text="assistant"></button>
+	<aside id="panel" hidden>
+		<p id="problem" role="alert" hidden data-text="problem"></p>
+		<iframe id="assistant" title="Assistant" allow="microphone"></iframe>
+	</aside>
+</body>
+</html>

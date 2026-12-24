@@ -1,0 +1,34 @@
+:root {
+	--ink: #1d1a3d;
+	--soft: #5d5c73;
+	--line: #e2e0f2;
+	--accent: #1fa98a;
+	font-family: system-ui, sans-serif;
+	color: var(--ink);
+	background: #f6f5fc;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+button { font: inherit; font-weight: 600; color: #fff; background: var(--ink); border: 0; border-radius: 12px; padding: 12px 20px; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.plain { color: var(--soft); background: none; padding: 8px; }
+
+header { display: flex; align-items: center; justify-content: space-between; height: 68px; padding: 0 28px; background: #fff; border-bottom: 1px solid var(--line); }
+header strong { font-size: 22px; }
+#who { display: flex; align-items: center; gap: 10px; }
+#initial { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-style: normal; font-weight: 700; }
+
+main { max-width: 620px; padding: 36px 28px; }
+h1 { font-size: 26px; margin-bottom: 18px; }
+#sign-in p { color: var(--soft); margin-bottom: 22px; }
+#customers { display: flex; gap: 12px; }
+ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+li span { grid-row: 2; color: var(--soft); }
+li em { grid-row: 1 / 3; grid-column: 2; align-self: center; font-style: normal; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 99px; background: #f0effa; }
+li[data-status="out for delivery"] em { background: #d9f7ec; color: #0b6b54; }
+
+#open { position: fixed; right: 28px; bottom: 28px; border-radius: 99px; padding: 16px 26px; }
+#panel { position: fixed; inset: 0 0 0 auto; width: min(420px, 100vw); background: #fff; border-left: 1px solid var(--line); box-shadow: -16px 0 40px rgb(29 26 61 / 12%); }
+#panel iframe { width: 100%; height: 100%; border: 0; }
+#problem { padding: 28px; line-height: 1.5; }
