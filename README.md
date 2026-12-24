@@ -14,7 +14,8 @@ An online shop with [AutoTalk](https://autotalk.io)'s chat inside it. Each custo
 | File | What is in it |
 |---|---|
 | [`server.js`](server.js) | The MCP server, the token check, the chat session and the sign-out |
-| [`public/assistant.js`](public/assistant.js) | The chat in the page: load it, hand over the session, renew it |
+| [`public/index.html`](public/index.html) | The two lines that put the chat in the page: the iframe and the script |
+| [`public/assistant.js`](public/assistant.js) | The script: load the chat, hand over the session, renew it |
 | [`store.js`](store.js), [`login.js`](login.js) | Stand-ins for your database and your login |
 
 ## Try it
@@ -50,6 +51,6 @@ You need Node.js 22.9 or later and an AutoTalk account.
 - Replace `login.js` with your login, and `store.js` with your database. Tokens kept in memory are gone when the server restarts.
 - Keep the API key and the MCP tokens on the server. The browser gets only the chat's own token.
 - In every tool, take the person from the token, never from what was typed in the chat.
-- Tell people what the assistant can look up before they use it.
+- Tell people what the assistant can look up before they use it, and let them disconnect it whenever they want: delete their tokens and end their sessions, as `signOut` does.
 
 MIT licensed.

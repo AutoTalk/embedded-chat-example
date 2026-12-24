@@ -14,7 +14,8 @@ Uma loja online com o chat da [AutoTalk](https://autotalk.io) dentro dela. Cada 
 | Arquivo | O que tem nele |
 |---|---|
 | [`server.js`](server.js) | O servidor MCP, a conferência do token, a sessão do chat e o logout |
-| [`public/assistant.js`](public/assistant.js) | O chat na página: carregar, entregar a sessão e renovar |
+| [`public/index.html`](public/index.html) | As duas linhas que põem o chat na página: o iframe e o script |
+| [`public/assistant.js`](public/assistant.js) | O script: carregar o chat, entregar a sessão e renovar |
 | [`store.js`](store.js), [`login.js`](login.js) | No lugar do seu banco de dados e do seu login |
 
 ## Experimente
@@ -50,6 +51,6 @@ Você precisa do Node.js 22.9 ou mais novo e de uma conta na AutoTalk.
 - Troque o `login.js` pelo seu login e o `store.js` pelo seu banco de dados. Tokens guardados na memória somem quando o servidor reinicia.
 - Guarde a chave de API e os tokens do MCP no servidor. O navegador recebe só o token do próprio chat.
 - Em cada ferramenta, descubra a pessoa pelo token, nunca pelo que foi escrito no chat.
-- Antes do primeiro uso, diga às pessoas o que o assistente pode consultar.
+- Antes do primeiro uso, diga às pessoas o que o assistente pode consultar, e deixe que elas o desconectem quando quiserem: apague os tokens delas e encerre as sessões, como o `signOut` faz.
 
 Licença MIT.

@@ -6,7 +6,6 @@
 	<title>My shop</title>
 	<link rel="icon" href="data:,">
 	<link rel="stylesheet" href="style.css">
-	<script type="module" src="page.js"></script>
 </head>
 <body>
 	<header>
@@ -29,7 +28,10 @@
 	<button id="open" hidden data-text="assistant"></button>
 	<aside id="panel" hidden>
 		<p id="problem" role="alert" hidden data-text="problem"></p>
+		<!-- #region page -->
 		<iframe id="assistant" title="Assistant" allow="microphone"></iframe>
+		<script type="module" src="assistant.js"></script>
+		<!-- #endregion -->
 	</aside>
 </body>
 </html>

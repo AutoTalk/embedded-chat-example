@@ -93,6 +93,7 @@ async function openChat(req, res) {
 	// #endregion
 
 	// #region session
+	// POST /v1/channels/CHANNEL_ID/widget_sessions
 	const answer = await fetch(SESSIONS_URL, {
 		method: "POST",
 		headers: HEADERS, // x-api-key: your API key
