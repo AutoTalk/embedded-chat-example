@@ -39,7 +39,7 @@ Você precisa do Node.js 22.9 ou mais novo e de uma conta na AutoTalk.
    Escreva o endereço que ele mostrar no `.env`, em `PUBLIC_URL`. Enquanto o túnel estiver aberto, quem tiver o endereço chega à loja de demonstração: ela só tem dados inventados.
 
 3. Na AutoTalk, crie o agente. Em **Ferramentas**, **Servidores MCP**, adicione o endereço com `/mcp` no final e, em **Como faz login**, escolha **Por contato (enviado pela API)**. Salve e publique.
-4. Crie um canal **AutoChat** com esse agente e ligue **Canal privado**. O id do canal está no endereço da página, depois de `/edit/`: escreva no `.env`, em `AUTOTALK_CHANNEL_ID`.
+4. Crie um canal **AutoChat** com esse agente e ligue **Canal privado**. O id do canal é a última parte do link do chat, na mesma página: escreva no `.env`, em `AUTOTALK_CHANNEL_ID`.
 5. Em **Integrações > Tokens de API**, crie um token só com a permissão **Conexões** e escreva no `.env`, em `AUTOTALK_API_KEY`.
 6. Rode `npm start` e abra http://localhost:4000. Entre como Ana, abra o assistente e pergunte do pedido. Depois faça o mesmo como Bruno, numa janela anônima.
 
