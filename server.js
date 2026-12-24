@@ -11,13 +11,15 @@ import {customers, deleteTokens, findToken, ordersOf, saveToken} from "./store.j
 const {AUTOTALK_API_KEY, AUTOTALK_CHANNEL_ID, PUBLIC_URL, PORT = 4000} = process.env;
 const AUTOTALK_API = process.env.AUTOTALK_API ?? "https://api.autotalk.io/v1";
 
+const SHOP = {name: "my-shop", version: "1.0.0"};
+
+// #region settings
 const MCP_URL = `${PUBLIC_URL}/mcp`; // the same address as in the agent
 const SESSIONS_URL = `${AUTOTALK_API}/channels/${AUTOTALK_CHANNEL_ID}/widget_sessions`;
 const HEADERS = {"x-api-key": AUTOTALK_API_KEY, "content-type": "application/json"};
-const SHOP = {name: "my-shop", version: "1.0.0"};
 const ONE_HOUR = 60 * 60 * 1000;
-
 const sha256 = (text) => createHash("sha256").update(text).digest("hex");
+// #endregion
 
 export const app = express();
 
