@@ -18,10 +18,17 @@ header strong { font-size: 22px; }
 #who { display: flex; align-items: center; gap: 10px; }
 #initial { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-style: normal; font-weight: 700; }
 
-main { max-width: 620px; padding: 36px 28px; }
+main { padding: 36px 28px; }
 h1 { font-size: 26px; margin-bottom: 18px; }
-#sign-in p { color: var(--soft); margin-bottom: 22px; }
-#customers { display: flex; gap: 12px; }
+#sign-in { display: grid; gap: 18px; width: min(420px, 100%); margin: 48px auto; padding: 36px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 16px 40px rgb(29 26 61 / 8%); }
+#sign-in h1 { margin-bottom: 6px; }
+label { display: grid; gap: 7px; font-weight: 600; }
+input { font: inherit; font-weight: 400; color: inherit; width: 100%; padding: 13px 15px; background: #fff; border: 1px solid #8d8aa8; border-radius: 12px; }
+input:focus { outline: 3px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+#sign-in button { padding: 14px; margin-top: 6px; }
+#wrong { color: #b3261e; }
+#wrong:empty { position: absolute; } /* it takes no room, and a screen reader still hears it fill up */
+#account { max-width: 564px; }
 ul { list-style: none; padding: 0; display: grid; gap: 12px; }
 li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
 li span { grid-row: 2; color: var(--soft); }

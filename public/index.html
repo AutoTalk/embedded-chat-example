@@ -14,11 +14,13 @@
 	</header>
 
 	<main>
-		<section id="sign-in" hidden>
+		<form id="sign-in" method="post" hidden>
 			<h1 data-text="signIn"></h1>
-			<p data-text="demoLogin"></p>
-			<div id="customers"></div>
-		</section>
+			<label><span data-text="email"></span><input type="email" name="email" autocomplete="username" required></label>
+			<label><span data-text="password"></span><input type="password" name="password" autocomplete="current-password" required></label>
+			<p id="wrong" role="alert"></p>
+			<button data-text="enter"></button>
+		</form>
 		<section id="account" hidden>
 			<h1 data-text="yourOrders"></h1>
 			<ul id="orders"></ul>

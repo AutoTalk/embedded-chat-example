@@ -42,13 +42,13 @@ You need Node.js 22.9 or later and an AutoTalk account. The [tutorial](https://d
 3. In AutoTalk, create the agent. In **Tools**, **MCP servers**, add the address with `/mcp` at the end, and under **How it signs in** choose **Per contact (sent by API)**. Save and publish.
 4. Create an **AutoChat** channel with that agent, and turn on **Private channel**. Its id is in its chat link, on the same page: the part after `/chat/`, up to the `?`. Write it in `.env`, as `AUTOTALK_CHANNEL_ID`.
 5. In **Integrations > API Tokens**, create a token with only the **Connections** permission, and write it in `.env`, as `AUTOTALK_API_KEY`.
-6. Run `npm start` and open http://localhost:4000. Sign in as Ana, open the assistant and ask where your order is. Then do the same as Bruno, in a private window.
+6. Run `npm start` and open http://localhost:4000. Sign in as Ana, open the assistant and ask where your order is. Then do the same as Bruno, in a private window. Their emails are `ana@example.com` and `bruno@example.com`, both with the password `made-up-password`.
 
 `npm test` checks the tokens and the MCP server without an AutoTalk account.
 
 ## Use it in your app
 
-- Replace `login.js` with your login, and `store.js` with your database. Tokens kept in memory are gone when the server restarts.
+- Replace `login.js` with your login, and `store.js` with your database. A real login has what this one leaves out: a password for each person, kept as a hash, a limit of attempts, logins that expire, and a `secure` cookie. Tokens kept in memory are gone when the server restarts.
 - Keep the API key and the MCP tokens on the server. The browser gets only the chat's own token.
 - In every tool, take the person from the token, never from what was typed in the chat.
 - Tell people what the assistant can look up before they use it, and let them disconnect it whenever they want: delete their tokens and end their sessions, as `signOut` does.

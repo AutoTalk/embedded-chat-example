@@ -5,7 +5,7 @@ import express from "express";
 import {McpServer, createMcpHandler} from "@modelcontextprotocol/server";
 import {toNodeHandler} from "@modelcontextprotocol/node";
 import {z} from "zod";
-import {endLogin, requireLogin, startLogin} from "./login.js";
+import {DEMO_PASSWORD, endLogin, requireLogin, startLogin} from "./login.js";
 import {customers, deleteTokens, findToken, ordersOf, saveToken} from "./store.js";
 
 const {AUTOTALK_API_KEY, AUTOTALK_CHANNEL_ID, PUBLIC_URL, PORT = 4000} = process.env;
@@ -22,6 +22,7 @@ const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 // #endregion
 
 export const app = express();
+app.set("env", "production"); // when something fails, visitors don't see where your files are
 
 // ---- 1. The MCP server: what the agent can look up, for one customer at a time
 
@@ -149,15 +150,15 @@ async function signOut(req, res) {
 
 // ---- The demo shop itself
 
-app.get("/customers", (req, res) => res.json(customers));
-app.post("/sign-in/:id", startLogin);
-app.get("/me", requireLogin, async (req, res) => res.json({...req.user, orders: await ordersOf(req.user.id)}));
+app.post("/sign-in", express.json(), startLogin);
+app.get("/me", requireLogin, async (req, res) => res.json({name: req.user.name, orders: await ordersOf(req.user.id)}));
 app.use(express.static(new URL("public", import.meta.url).pathname));
 
 if (import.meta.filename === process.argv[1]) {
 	const missing = Object.entries({AUTOTALK_API_KEY, AUTOTALK_CHANNEL_ID, PUBLIC_URL}).filter(([, value]) => !value).map(([name]) => name);
 	app.listen(PORT, () => {
 		console.log(`The shop:        http://localhost:${PORT}`);
+		console.log(`Its customers:   ${customers.map(({email}) => email).join(" and ")}, both with the password ${DEMO_PASSWORD}`);
 		if (PUBLIC_URL) console.log(`Its MCP server:  ${MCP_URL}  (the address to give the agent)`);
 		if (missing.length) console.log(`\nThe assistant won't open yet. Missing in .env: ${missing.join(", ")}`);
 	});

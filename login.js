@@ -1,16 +1,22 @@
-// A demo login, without passwords. Your app already has a real one: use it instead.
+// A login for the demo, and not for a real app: everybody has the same password, there is no limit of attempts, and a
+// login never expires. Its cookie isn't `secure` either, because the demo runs without https. Your app has its own: use it.
 import {randomUUID} from "node:crypto";
 import {customers} from "./store.js";
+
+export const DEMO_PASSWORD = "made-up-password"; // the same for every customer of the demo
 
 const logins = new Map();
 const cookieOf = (req) => /(?:^|; )login=([\w-]+)/.exec(req.get("cookie") ?? "")?.[1];
 
 export function startLogin(req, res) {
-	const customer = customers.find(({id}) => id === req.params.id);
-	if (!customer) return res.sendStatus(404);
-	const id = randomUUID();
-	logins.set(id, customer);
-	res.cookie("login", id, {httpOnly: true, sameSite: "lax"}).sendStatus(204);
+	const {email, password} = req.body ?? {};
+	const customer = typeof email === "string" && customers.find((one) => one.email === email.trim().toLowerCase());
+	// The same answer for both mistakes, or it would tell which emails have an account.
+	if (!customer || password !== DEMO_PASSWORD) return res.sendStatus(401);
+
+	const login = randomUUID();
+	logins.set(login, {id: customer.id, name: customer.name});
+	res.cookie("login", login, {httpOnly: true, sameSite: "lax"}).sendStatus(204);
 }
 
 /** Lets the request through with `req.user`, or answers 401. */

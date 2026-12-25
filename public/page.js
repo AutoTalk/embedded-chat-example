@@ -29,20 +29,24 @@ async function showAssistant() {
 async function start() {
 	const me = await fetch("/me");
 	if (me.ok) showAccount(await me.json());
-	else showSignIn(await (await fetch("/customers")).json());
+	else showSignIn();
 }
 
-function showSignIn(customers) {
-	$("#sign-in").hidden = false;
-	$("#customers").replaceChildren(...customers.map(({id, name}) => {
-		const button = document.createElement("button");
-		button.textContent = name;
-		button.addEventListener("click", async () => {
-			await fetch(`/sign-in/${id}`, {method: "POST"});
-			location.reload();
-		});
-		return button;
-	}));
+function showSignIn() {
+	const form = $("#sign-in");
+	form.hidden = false;
+	form.email.focus();
+	form.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		$("#wrong").textContent = "";
+		const {ok, status} = await fetch("/sign-in", {
+			method: "POST",
+			headers: {"content-type": "application/json"},
+			body: JSON.stringify({email: form.email.value, password: form.password.value}),
+		}).catch(() => ({ok: false}));
+		if (ok) location.reload();
+		else $("#wrong").textContent = status === 401 ? texts.wrong : texts.failed;
+	});
 }
 
 function showAccount({name, orders}) {

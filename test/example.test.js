@@ -34,8 +34,9 @@ after(() => {
 	autotalk.close();
 });
 
+const login = (email, password = "made-up-password") => fetch(`${address}/sign-in`, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({email, password})});
 async function signIn(id) {
-	const answer = await fetch(`${address}/sign-in/${id}`, {method: "POST"});
+	const answer = await login(`${id}@example.com`);
 	return {cookie: answer.headers.get("set-cookie").split(";")[0]};
 }
 const post = (path, headers) => fetch(address + path, {method: "POST", headers});
@@ -56,6 +57,30 @@ async function ask(token, tool, input = {}) {
 	return text;
 }
 const knock = async (headers = {}) => (await fetch(`${address}/mcp`, {method: "POST", headers: {"content-type": "application/json", ...headers}, body: "{}"})).status;
+
+test("only the right email and password sign in, and a wrong one doesn't say which it was", async () => {
+	const answers = await Promise.all([login("ana@example.com", "another"), login("nobody@example.com"), login("ana@example.com", null), login(" Ana@Example.com ")]);
+	assert.deepEqual(answers.map(({status}) => status), [401, 401, 401, 204]);
+	assert.equal(answers[0].headers.get("set-cookie"), null);
+	assert.equal(await answers[0].text(), await answers[1].text());
+	assert.equal((await login({toString: 1})).status, 401);
+	assert.equal((await fetch(`${address}/sign-in`, {method: "POST"})).status, 401, "nothing was sent");
+	const broken = await fetch(`${address}/sign-in`, {method: "POST", headers: {"content-type": "application/json"}, body: "{"});
+	assert.doesNotMatch(await broken.text(), /node_modules/, "an error doesn't show where the files are");
+});
+
+test("whoever signed in sees only their own page, and a login can't be guessed", async () => {
+	const me = (headers) => fetch(`${address}/me`, {headers});
+	const [ana, bruno] = await Promise.all(["ana", "bruno"].map(async (id) => (await me(await signIn(id))).json()));
+	assert.deepEqual([ana.name, ana.orders.map(({number}) => number)], ["Ana", [1042, 1018]]);
+	assert.deepEqual([bruno.name, bruno.orders.map(({number}) => number)], ["Bruno", [1057, 1031, 1009]]);
+	assert.deepEqual(Object.keys(ana), ["name", "orders"]);
+	for (const headers of [{}, {cookie: "login=ana"}, {cookie: "login=ana@example.com"}]) assert.equal((await me(headers)).status, 401);
+	const cookie = (await login("ana@example.com")).headers.get("set-cookie");
+	assert.match(cookie, /HttpOnly/);
+	assert.match(cookie, /SameSite=Lax/);
+	assert.equal((await fetch(`${address}/customers`)).status, 404, "nobody gets the list of customers");
+});
 
 test("each person's token opens only their own orders", async () => {
 	const [ana, bruno] = [await keyOf("ana"), await keyOf("bruno")];

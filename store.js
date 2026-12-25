@@ -1,7 +1,7 @@
 // The demo's data, kept in memory. In your app, these functions ask your own database.
 export const customers = [
-	{id: "ana", name: "Ana"},
-	{id: "bruno", name: "Bruno"},
+	{id: "ana", name: "Ana", email: "ana@example.com"},
+	{id: "bruno", name: "Bruno", email: "bruno@example.com"},
 ];
 
 const orders = [

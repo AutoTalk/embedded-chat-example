@@ -42,13 +42,13 @@ Você precisa do Node.js 22.9 ou mais novo e de uma conta no AutoTalk. O [tutori
 3. No AutoTalk, crie o agente. Em **Ferramentas**, **Servidores MCP**, adicione o endereço com `/mcp` no final e, em **Como faz login**, escolha **Por contato (enviado pela API)**. Salve e publique.
 4. Crie um canal **AutoChat** com esse agente e ligue **Canal privado**. O id do canal está no link do chat, na mesma página: é o que vem depois de `/chat/`, até o `?` se houver um. Escreva no `.env`, em `AUTOTALK_CHANNEL_ID`.
 5. Em **Integrações > Tokens de API**, crie um token só com a permissão **Conexões** e escreva no `.env`, em `AUTOTALK_API_KEY`.
-6. Rode `npm start` e abra http://localhost:4000. Entre como Ana, abra o assistente e pergunte do pedido. Depois faça o mesmo como Bruno, numa janela anônima.
+6. Rode `npm start` e abra http://localhost:4000. Entre como Ana, abra o assistente e pergunte do pedido. Depois faça o mesmo como Bruno, numa janela anônima. Os e-mails são `ana@example.com` e `bruno@example.com`, os dois com a senha `made-up-password`.
 
 `npm test` confere os tokens e o servidor MCP sem precisar de conta no AutoTalk.
 
 ## Use no seu app
 
-- Troque o `login.js` pelo seu login e o `store.js` pelo seu banco de dados. Tokens guardados na memória somem quando o servidor reinicia.
+- Troque o `login.js` pelo seu login e o `store.js` pelo seu banco de dados. Um login de verdade tem o que falta neste: uma senha para cada pessoa, guardada como hash, um limite de tentativas, logins que expiram e um cookie `secure`. Tokens guardados na memória somem quando o servidor reinicia.
 - Guarde a chave de API e os tokens do MCP no servidor. O navegador recebe só o token do próprio chat.
 - Em cada ferramenta, descubra a pessoa pelo token, nunca pelo que foi escrito no chat.
 - Antes do primeiro uso, diga às pessoas o que o assistente pode consultar, e deixe que elas o desconectem quando quiserem: apague os tokens delas e encerre as sessões, como o `signOut` faz.
