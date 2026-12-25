@@ -40,7 +40,7 @@ You need Node.js 22.9 or later and an AutoTalk account. The [tutorial](https://d
    Write the address it shows in `.env`, as `PUBLIC_URL`. While the tunnel is open, anyone with the address can reach the demo shop: it holds only made-up data.
 
 3. In AutoTalk, create the agent. In **Tools**, **MCP servers**, add the address with `/mcp` at the end, and under **How it signs in** choose **Per contact (sent by API)**. Save and publish.
-4. Create an **AutoChat** channel with that agent, and turn on **Private channel**. Its id is the last part of its chat link, on the same page: write it in `.env`, as `AUTOTALK_CHANNEL_ID`.
+4. Create an **AutoChat** channel with that agent, and turn on **Private channel**. Its id is in its chat link, on the same page: the part after `/chat/`, up to the `?`. Write it in `.env`, as `AUTOTALK_CHANNEL_ID`.
 5. In **Integrations > API Tokens**, create a token with only the **Connections** permission, and write it in `.env`, as `AUTOTALK_API_KEY`.
 6. Run `npm start` and open http://localhost:4000. Sign in as Ana, open the assistant and ask where your order is. Then do the same as Bruno, in a private window.
 
