@@ -1,14 +1,14 @@
 # Exemplo de chat dentro do seu site
 
-Uma loja online com o chat da [AutoTalk](https://autotalk.io) dentro dela. Cada cliente pergunta "Cadê o meu pedido?" e o agente de IA consulta o sistema da própria loja, com uma chave que abre só os pedidos daquele cliente.
+Uma loja online com o chat do [AutoTalk](https://autotalk.io) dentro dela. Cada cliente pergunta "Cadê o meu pedido?" e o agente de IA consulta o sistema da própria loja, com uma chave que abre só os pedidos daquele cliente.
 
 [Read it in English](README.md) · [Passo a passo](https://docs.autotalk.io/pt-BR/channels/embedded-chat-tutorial) · [Todos os detalhes](https://docs.autotalk.io/pt-BR/channels/embed-chat-in-your-app)
 
 ## Como funciona
 
 1. A Ana faz login na loja e abre o assistente.
-2. O backend da loja cria um token para a Ana, com validade de uma hora, e abre com ele uma sessão de chat na AutoTalk.
-3. A Ana pergunta do pedido. O agente da AutoTalk chama o servidor MCP da loja com o token da Ana.
+2. O backend da loja cria um token para a Ana, com validade de uma hora, e abre com ele uma sessão de chat no AutoTalk.
+3. A Ana pergunta do pedido. O agente do AutoTalk chama o servidor MCP da loja com o token da Ana.
 4. O servidor MCP vê de quem é o token e responde com os pedidos da Ana, nunca com os do Bruno.
 
 | Arquivo | O que tem nele |
@@ -20,7 +20,7 @@ Uma loja online com o chat da [AutoTalk](https://autotalk.io) dentro dela. Cada 
 
 ## Experimente
 
-Você precisa do Node.js 22.9 ou mais novo e de uma conta na AutoTalk. O [tutorial](https://docs.autotalk.io/pt-BR/channels/embedded-chat-tutorial) tem os mesmos passos com mais detalhes, e o que fazer quando algo não funciona.
+Você precisa do Node.js 22.9 ou mais novo e de uma conta no AutoTalk. O [tutorial](https://docs.autotalk.io/pt-BR/channels/embedded-chat-tutorial) tem os mesmos passos com mais detalhes, e o que fazer quando algo não funciona.
 
 1. Baixe o código, por aqui ou pelo [tutorial](https://docs.autotalk.io/pt-BR/channels/embedded-chat-tutorial#run-the-shop):
 
@@ -31,7 +31,7 @@ Você precisa do Node.js 22.9 ou mais novo e de uma conta na AutoTalk. O [tutori
    cp .env.example .env
    ```
 
-2. A AutoTalk chama o servidor MCP pela internet, então dê ao seu computador um endereço público com `https`. Qualquer túnel serve, por exemplo o [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/):
+2. O AutoTalk chama o servidor MCP pela internet, então dê ao seu computador um endereço público com `https`. Qualquer túnel serve, por exemplo o [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/):
 
    ```bash
    cloudflared tunnel --url http://localhost:4000
@@ -39,12 +39,12 @@ Você precisa do Node.js 22.9 ou mais novo e de uma conta na AutoTalk. O [tutori
 
    Escreva o endereço que ele mostrar no `.env`, em `PUBLIC_URL`. Enquanto o túnel estiver aberto, quem tiver o endereço chega à loja de demonstração: ela só tem dados inventados.
 
-3. Na AutoTalk, crie o agente. Em **Ferramentas**, **Servidores MCP**, adicione o endereço com `/mcp` no final e, em **Como faz login**, escolha **Por contato (enviado pela API)**. Salve e publique.
+3. No AutoTalk, crie o agente. Em **Ferramentas**, **Servidores MCP**, adicione o endereço com `/mcp` no final e, em **Como faz login**, escolha **Por contato (enviado pela API)**. Salve e publique.
 4. Crie um canal **AutoChat** com esse agente e ligue **Canal privado**. O id do canal é a última parte do link do chat, na mesma página: escreva no `.env`, em `AUTOTALK_CHANNEL_ID`.
 5. Em **Integrações > Tokens de API**, crie um token só com a permissão **Conexões** e escreva no `.env`, em `AUTOTALK_API_KEY`.
 6. Rode `npm start` e abra http://localhost:4000. Entre como Ana, abra o assistente e pergunte do pedido. Depois faça o mesmo como Bruno, numa janela anônima.
 
-`npm test` confere os tokens e o servidor MCP sem precisar de conta na AutoTalk.
+`npm test` confere os tokens e o servidor MCP sem precisar de conta no AutoTalk.
 
 ## Use no seu app
 
