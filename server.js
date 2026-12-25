@@ -1,5 +1,5 @@
 // A small shop with a login, its MCP server, and AutoTalk's chat inside the page.
-// The parts between #region marks are the ones the guide and the video go through.
+// The parts between #region marks are the ones the guide shows.
 import {createHash, randomBytes} from "node:crypto";
 import express from "express";
 import {McpServer, createMcpHandler} from "@modelcontextprotocol/server";

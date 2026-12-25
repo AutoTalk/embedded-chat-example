@@ -2,7 +2,7 @@
 
 An online shop with [AutoTalk](https://autotalk.io)'s chat inside it. Each customer asks "Where is my order?" and the AI agent looks it up in the shop's own system, with a key that opens only that customer's orders.
 
-[Leia em português](README.pt-BR.md) · [The guide](https://docs.autotalk.io/channels/embed-chat-in-your-app)
+[Leia em português](README.pt-BR.md) · [Step by step](https://docs.autotalk.io/channels/embedded-chat-tutorial) · [Every detail](https://docs.autotalk.io/channels/embed-chat-in-your-app)
 
 ## How it works
 
@@ -20,9 +20,9 @@ An online shop with [AutoTalk](https://autotalk.io)'s chat inside it. Each custo
 
 ## Try it
 
-You need Node.js 22.9 or later and an AutoTalk account.
+You need Node.js 22.9 or later and an AutoTalk account. The [tutorial](https://docs.autotalk.io/channels/embedded-chat-tutorial) has the same steps with more detail, and what to do when something doesn't work.
 
-1. Get the code, or download it from [the guide](https://docs.autotalk.io/channels/embed-chat-in-your-app#user-tokens):
+1. Get the code, or download it from the [tutorial](https://docs.autotalk.io/channels/embedded-chat-tutorial#run-the-shop):
 
    ```bash
    git clone https://github.com/AutoTalk/embedded-chat-example.git

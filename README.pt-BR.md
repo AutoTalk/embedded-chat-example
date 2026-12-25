@@ -2,7 +2,7 @@
 
 Uma loja online com o chat da [AutoTalk](https://autotalk.io) dentro dela. Cada cliente pergunta "Cadê o meu pedido?" e o agente de IA consulta o sistema da própria loja, com uma chave que abre só os pedidos daquele cliente.
 
-[Read it in English](README.md) · [O guia](https://docs.autotalk.io/pt-BR/channels/embed-chat-in-your-app)
+[Read it in English](README.md) · [Passo a passo](https://docs.autotalk.io/pt-BR/channels/embedded-chat-tutorial) · [Todos os detalhes](https://docs.autotalk.io/pt-BR/channels/embed-chat-in-your-app)
 
 ## Como funciona
 
@@ -20,9 +20,9 @@ Uma loja online com o chat da [AutoTalk](https://autotalk.io) dentro dela. Cada 
 
 ## Experimente
 
-Você precisa do Node.js 22.9 ou mais novo e de uma conta na AutoTalk.
+Você precisa do Node.js 22.9 ou mais novo e de uma conta na AutoTalk. O [tutorial](https://docs.autotalk.io/pt-BR/channels/embedded-chat-tutorial) tem os mesmos passos com mais detalhes, e o que fazer quando algo não funciona.
 
-1. Baixe o código, por aqui ou [pelo guia](https://docs.autotalk.io/pt-BR/channels/embed-chat-in-your-app#user-tokens):
+1. Baixe o código, por aqui ou pelo [tutorial](https://docs.autotalk.io/pt-BR/channels/embedded-chat-tutorial#run-the-shop):
 
    ```bash
    git clone https://github.com/AutoTalk/embedded-chat-example.git

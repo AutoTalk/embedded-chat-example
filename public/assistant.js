@@ -1,5 +1,5 @@
 // AutoTalk's chat in the page: load it, hand over the session, and renew it in time.
-// The parts between #region marks are the ones the guide and the video go through.
+// The parts between #region marks are the ones the guide shows.
 import {hidePanel, language, showProblem} from "./page.js";
 
 const MINUTE = 60 * 1000;
